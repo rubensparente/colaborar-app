@@ -6,13 +6,14 @@ A proposta do projeto é oferecer uma plataforma interna de comunicação e inte
 
 O sistema foi construído como um MVP funcional, com foco em usabilidade, organização visual, controle administrativo e experiência inclusiva para diferentes perfis de usuários.
 
+---
+
 ## Desenvolvedor
 
 **Rubens Cadete Parente**
 
 ---
 
----
 ## Tecnologias utilizadas
 
 ### Backend
@@ -48,6 +49,7 @@ O sistema foi construído como um MVP funcional, com foco em usabilidade, organi
 - Sessão autenticada com JWT
 - Carregamento automático do usuário logado
 - Tratamento de sessão expirada ou usuário inexistente
+- Tratamento controlado de erro `UnauthorizedError`, sem interromper o servidor
 - Redirecionamento automático para login quando necessário
 - Fluxo de aprovação de cadastro pelo administrador
 
@@ -189,6 +191,8 @@ Quando o administrador marca uma denúncia como **removida**, o sistema oculta a
 
 Esse comportamento preserva a rastreabilidade da ação, mantém o histórico da denúncia e registra a atuação administrativa nos logs do sistema.
 
+Recursos de moderação:
+
 - Usuários podem denunciar publicações
 - Administradores podem visualizar denúncias
 - Status de moderação
@@ -257,24 +261,17 @@ Os arquivos são armazenados na pasta de uploads configurada no backend.
 ## Estrutura do projeto
 
 ```txt
-social-app/
+colaborar-app/
 ├── backend/
 │   ├── prisma/
+│   │   ├── schema.prisma
+│   │   └── seed.ts
 │   ├── src/
 │   │   ├── config/
+│   │   ├── logs/
 │   │   ├── middleware/
 │   │   ├── modules/
-│   │   │   ├── admin/
-│   │   │   ├── auth/
-│   │   │   ├── chat/
-│   │   │   ├── follow/
-│   │   │   ├── likes/
-│   │   │   ├── posts/
-│   │   │   ├── reports/
-│   │   │   ├── units/
-│   │   │   └── users/
-│   │   ├── utils/
-│   │   └── validators/
+│   │   └── utils/
 │   └── uploads/
 │
 └── frontend/
@@ -290,19 +287,88 @@ social-app/
 
 ---
 
-## Como executar o projeto
+## Como executar com Docker
 
-### 1. Fazer o clone do projeto
+O projeto possui configuração com Docker para facilitar a execução do backend e do frontend em ambiente local.
 
+### Pré-requisitos
 
-### 2. Instalar dependências do backend
+Antes de iniciar, tenha instalado:
+
+- Docker
+- Docker Compose
+
+### Subir o projeto com Docker
+
+Na raiz do projeto, execute:
+
+```bash
+docker compose up --build
+```
+
+Esse comando irá construir e iniciar os containers do backend e do frontend.
+
+### Acessar o sistema
+
+Após subir os containers, acesse:
+
+```txt
+Frontend: http://localhost:5173
+Backend:  http://localhost:3333
+```
+
+### Rodar em segundo plano
+
+```bash
+docker compose up -d --build
+```
+
+### Parar os containers
+
+```bash
+docker compose down
+```
+
+### Recriar banco, migrations e seed dentro do container
+
+Caso seja necessário recriar ou atualizar o banco de dados, execute os comandos no container do backend:
+
+```bash
+docker compose exec backend npx prisma generate
+docker compose exec backend npx prisma migrate dev --name init
+docker compose exec backend npm run seed
+```
+
+### Visualizar logs
+
+```bash
+docker compose logs -f
+```
+
+Para visualizar apenas o backend:
+
+```bash
+docker compose logs -f backend
+```
+
+Para visualizar apenas o frontend:
+
+```bash
+docker compose logs -f frontend
+```
+
+---
+
+## Como executar sem Docker
+
+### 1. Instalar dependências do backend
 
 ```bash
 cd backend
 npm install
 ```
 
-### 3. Configurar o banco de dados
+### 2. Configurar o banco de dados
 
 ```bash
 npx prisma generate
@@ -310,7 +376,7 @@ npx prisma migrate dev --name init
 npm run seed
 ```
 
-### 4. Rodar o backend
+### 3. Rodar o backend
 
 ```bash
 npm run dev
@@ -322,9 +388,7 @@ O backend roda em:
 http://localhost:3333
 ```
 
----
-
-### 5. Instalar dependências do frontend
+### 4. Instalar dependências do frontend
 
 Em outro terminal:
 
@@ -333,7 +397,7 @@ cd frontend
 npm install
 ```
 
-### 6. Rodar o frontend
+### 5. Rodar o frontend
 
 ```bash
 npm run dev
@@ -380,6 +444,14 @@ location.href = '/login'
 
 ---
 
+## Observação sobre TypeScript e Seed
+
+O `tsconfig.json` do backend usa `rootDir: "."` porque o projeto possui arquivos TypeScript tanto em `src/` quanto em `prisma/seed.ts`.
+
+Isso evita erro de compilação ao executar comandos que incluem o seed do Prisma.
+
+---
+
 ## Scripts úteis
 
 ### Backend
@@ -421,7 +493,7 @@ Principais entidades:
 - UserUnit
 - PostUnit
 - Report
-- AdminLog
+- AuditLog
 
 ---
 
@@ -433,11 +505,3 @@ A aplicação busca demonstrar, de forma prática, a integração entre frontend
 
 Como MVP, o sistema prioriza funcionalidades essenciais para comunicação organizacional, interação entre usuários e gestão administrativa, mantendo uma interface moderna, responsiva e inclusiva.
 
-
-## Observação sobre TypeScript e Seed
-
-O `tsconfig.json` do backend usa `rootDir: "."` porque o projeto possui arquivos TypeScript tanto em `src/` quanto em `prisma/seed.ts`.
-
-Isso evita erro de compilação ao executar comandos que incluem o seed do Prisma.
-#   c o l a b o r a r - a p p  
- 
