@@ -289,7 +289,7 @@ colaborar-app/
 
 ## Como executar sem Docker
 
-### 1. Clonar repositorio
+### 1. Clonar repositório
 
 ```bash
 git clone https://github.com/rubensparente/colaborar-app.git
