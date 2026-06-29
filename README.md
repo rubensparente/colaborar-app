@@ -287,88 +287,22 @@ colaborar-app/
 
 ---
 
-## Como executar com Docker
-
-O projeto possui configuração com Docker para facilitar a execução do backend e do frontend em ambiente local.
-
-### Pré-requisitos
-
-Antes de iniciar, tenha instalado:
-
-- Docker
-- Docker Compose
-
-### Subir o projeto com Docker
-
-Na raiz do projeto, execute:
-
-```bash
-docker compose up --build
-```
-
-Esse comando irá construir e iniciar os containers do backend e do frontend.
-
-### Acessar o sistema
-
-Após subir os containers, acesse:
-
-```txt
-Frontend: http://localhost:5173
-Backend:  http://localhost:3333
-```
-
-### Rodar em segundo plano
-
-```bash
-docker compose up -d --build
-```
-
-### Parar os containers
-
-```bash
-docker compose down
-```
-
-### Recriar banco, migrations e seed dentro do container
-
-Caso seja necessário recriar ou atualizar o banco de dados, execute os comandos no container do backend:
-
-```bash
-docker compose exec backend npx prisma generate
-docker compose exec backend npx prisma migrate dev --name init
-docker compose exec backend npm run seed
-```
-
-### Visualizar logs
-
-```bash
-docker compose logs -f
-```
-
-Para visualizar apenas o backend:
-
-```bash
-docker compose logs -f backend
-```
-
-Para visualizar apenas o frontend:
-
-```bash
-docker compose logs -f frontend
-```
-
----
-
 ## Como executar sem Docker
 
-### 1. Instalar dependências do backend
+### 1. Clonar repositorio
+
+```bash
+git clone https://github.com/rubensparente/colaborar-app.git
+cd colaborar-app
+```
+### 2. Instalar dependências do backend
 
 ```bash
 cd backend
 npm install
 ```
 
-### 2. Configurar o banco de dados
+### 3. Configurar o banco de dados
 
 ```bash
 npx prisma generate
@@ -376,7 +310,7 @@ npx prisma migrate dev --name init
 npm run seed
 ```
 
-### 3. Rodar o backend
+### 4. Rodar o backend
 
 ```bash
 npm run dev
@@ -388,7 +322,7 @@ O backend roda em:
 http://localhost:3333
 ```
 
-### 4. Instalar dependências do frontend
+### 5. Instalar dependências do frontend
 
 Em outro terminal:
 
@@ -397,7 +331,7 @@ cd frontend
 npm install
 ```
 
-### 5. Rodar o frontend
+### 6. Rodar o frontend
 
 ```bash
 npm run dev
